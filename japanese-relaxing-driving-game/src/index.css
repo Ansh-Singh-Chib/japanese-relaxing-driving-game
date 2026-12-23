@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* Subsets of Shippori Mincho B1 and Yuji Boku (SIL Open Font License). */
+@font-face {
+  font-family: 'Shippori Mincho B1';
+  src: url('./assets/fonts/shippori-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Shippori Mincho B1';
+  src: url('./assets/fonts/shippori-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Yuji Boku';
+  src: url('./assets/fonts/yuji-boku.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+
+@theme {
+  --color-paper: #f4ebda;
+  --color-slip: #faf3e4;
+  --color-ink: #23243a;
+  --color-soft: #5f5d6b;
+  --color-rule: #cdbfa6;
+  --color-shu: #c23a28;
+  --color-shu-deep: #a32f20;
+  --font-mincho: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+  --font-brush: 'Yuji Boku', 'Shippori Mincho B1', 'Hiragino Mincho ProN', serif;
+}
+
+:root {
+  --shu: #c23a28;
+  --brush: 'Yuji Boku', 'Shippori Mincho B1', serif;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #f4ebda;
+}
+
+body {
+  font-family: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+  font-weight: 500;
+  color: #23243a;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  touch-action: none;
+}
+
+button,
+input,
+a {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid #23243a;
+  outline-offset: 3px;
+}
+
+.tate {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* A slip of paper pasted onto the sheet. */
+.slip {
+  background: #faf3e4;
+  border: 1.5px solid #23243a;
+  box-shadow: 0 1px 0 rgb(35 36 58 / 0.18), 0 10px 24px -12px rgb(35 36 58 / 0.45);
+}
+
+/* Poem card: indigo cloud wiped across the head, flecks of gold leaf. */
+.tanzaku {
+  background-color: #faf3e4;
+  background-image:
+    radial-gradient(1.6px 1.2px at 14% 22%, #cfa04a 98%, transparent),
+    radial-gradient(1.2px 1.8px at 82% 16%, #cfa04a 98%, transparent),
+    radial-gradient(2px 1.4px at 63% 38%, #d7ae5e 98%, transparent),
+    radial-gradient(1.3px 1.3px at 27% 57%, #cfa04a 98%, transparent),
+    radial-gradient(1.8px 1.2px at 90% 66%, #d7ae5e 98%, transparent),
+    radial-gradient(1.4px 1.8px at 44% 9%, #cfa04a 98%, transparent),
+    radial-gradient(1.6px 1.4px at 8% 82%, #d7ae5e 98%, transparent),
+    radial-gradient(130% 70% at 22% -12%, rgb(63 107 150 / 0.62), rgb(63 107 150 / 0) 70%);
+}
+
+@keyframes press {
+  0% {
+    transform: rotate(var(--tilt)) scale(1.9) translateY(-26px);
+    opacity: 0;
+  }
+  62% {
+    transform: rotate(var(--tilt)) scale(0.965);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--tilt)) scale(1);
+    opacity: 1;
+  }
+}
+.press {
+  --tilt: -7deg;
+  animation: press 0.42s cubic-bezier(0.5, 0, 0.7, 1) var(--wait, 0s) both;
+}
+
+@keyframes unroll {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 -40px -40px -40px);
+  }
+}
+.unroll {
+  animation: unroll 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.appear {
+  animation: appear 0.45s ease-out both;
+}
+
+@keyframes flap {
+  40% {
+    transform: translateY(-5px) rotate(-9deg);
+  }
+}
+.flap {
+  animation: flap 0.45s ease-out;
+}
+
+input[type='range'] {
+  appearance: none;
+  height: 22px;
+  background: transparent;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #23243a;
+}
+input[type='range']::-moz-range-track {
+  height: 2px;
+  background: #23243a;
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 0;
+  background: #c23a28;
+}
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 0;
+  background: #c23a28;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press,
+  .unroll,
+  .appear,
+  .flap {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+}
